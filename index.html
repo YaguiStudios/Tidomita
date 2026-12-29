@@ -139,14 +139,20 @@ if(navigator.vibrate){const v=navigator.vibrate.bind(navigator);navigator.vibrat
 <div id="juego"><div id="joy"><div></div></div><p id="info"></p><button id="saltar" style="position:absolute;right:28px;bottom:48px;width:76px;height:76px;border-radius:50%;background:#fffc">Saltar</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+if (!window.THREE || !(() => { try { const c = document.createElement('canvas'), g = c.getContext('webgl'); if (!g) return false; g.getExtension('WEBGL_lose_context')?.loseContext(); return true; } catch (e) { return false; } })())
+  addEventListener('load', () => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#000;color:#fff;font:18px system-ui;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px';
+    d.textContent = window.THREE ? 'El teléfono no pudo iniciar los gráficos. Cierra Chrome por completo, ábrelo otra vez y vuelve a entrar.' : 'No se pudo descargar el motor 3D. Revisa tu internet y vuelve a entrar.'; document.body.append(d); });
+</script>
+<script>
 const N = 25; // tamaño del terreno: 1 casilla = 1 unidad
-const renderer = new THREE.WebGLRenderer({antialias:devicePixelRatio < 2, powerPreference:'high-performance'});
+const renderer = new THREE.WebGLRenderer({antialias:false, powerPreference:'high-performance'});
 // calidad automática: baja la resolución si el celular se traba y la sube si va sobrado
 let calidad = Math.min(devicePixelRatio, 1), saltoMar = 3; // arranca ligero
-const CALIDAD_MAX = 2; // más que esto deja sin memoria gráfica a muchos celulares
+const CALIDAD_MAX = Math.min(1.25, 2); // más que esto deja sin memoria gráfica a muchos celulares
 const ratioDe = v => .35 + (v - 10)/90*(CALIDAD_MAX - .35);
-let calidadFija = 100;
-try { calidadFija = +localStorage.getItem('calidad') || 100; } catch (e) {}
+let calidadFija = 50;
+try { if (!localStorage.getItem('ligero')) { localStorage.setItem('calidad', '50'); localStorage.setItem('ligero', '1'); } } catch (e) {} // ahorra memoria gráfica
+try { calidadFija = +localStorage.getItem('calidad') || 50; } catch (e) {}
 calidad = ratioDe(calidadFija);
 renderer.setPixelRatio(calidad);
 (() => {
