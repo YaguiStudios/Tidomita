@@ -132,7 +132,7 @@ if (!window.THREE || !(() => { try { const c = document.createElement('canvas'),
 </script>
 <script>
 const N = 25; // tamaño del terreno: 1 casilla = 1 unidad
-const renderer = new THREE.WebGLRenderer({antialias:false, powerPreference:'high-performance'});
+const renderer = new THREE.WebGLRenderer({antialias:false});
 // calidad automática: baja la resolución si el celular se traba y la sube si va sobrado
 let calidad = Math.min(devicePixelRatio, .75), saltoMar = 3; // arranca ligero
 const CALIDAD_MAX = Math.min(1.25, 2); // más que esto deja sin memoria gráfica a muchos celulares
@@ -5709,7 +5709,8 @@ window.ORGANICO = (() => {
   let espera;
   renderer.domElement.addEventListener('webglcontextlost', e => {
     e.preventDefault(); clearTimeout(espera);
-    espera = setTimeout(() => { try { localStorage.setItem('calidad', Math.min(50, calidadFija || 50)); } catch (e) {} location.reload(); }, 3000);
+    espera = setTimeout(() => { try { localStorage.setItem('calidad', 10);
+      if (sessionStorage.getItem('recargado')) return; sessionStorage.setItem('recargado', '1'); } catch (e) { return; } location.reload(); }, 3000);
   });
   renderer.domElement.addEventListener('webglcontextrestored', () => clearTimeout(espera));
 })();
