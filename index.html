@@ -315,6 +315,40 @@ const CONTINENTES = [
  '-9,37 -9,43 -2,44 -5,48 8,54 8,57 12,54 21,55 24,59 29,60 22,60 22,65 18,61 18,56 11,59 5,59 5,62 15,69 28,71 41,67 45,68 70,73 105,78 140,73 180,69 180,65 162,60 156,51 156,61 135,55 141,49 130,42 129,35 126,35 121,40 118,38 122,31 110,20 106,18 109,12 105,9 100,13 103,1 98,8 95,17 87,22 80,13 77,8 72,20 66,25 57,25 49,30 48,29 56,26 60,22 52,16 43,13 35,28 32,31 36,36 27,37 29,41 23,40 23,36 19,40 13,45 18,40 16,38 10,44 3,43 0,39 -5,36',
  // Groenlandia, Islandia, islas británicas, Cuba
  '-55,60 -43,60 -22,70 -18,77 -30,83 -60,82 -73,78 -58,75', '-24,65 -14,66 -14,64 -22,63', '-5,50 1,51 2,53 -2,56 -3,59 -6,57 -3,54 -5,52', '-10,52 -6,52 -6,55 -10,54', '-85,22 -80,23 -74,20 -78,20',
+ // países isla
+ '-24.3,15.1 -23.6,15.8 -22.9,15.1 -23.6,14.4',
+ '42.9,-11.9 43.6,-11.2 44.3,-11.9 43.6,-12.6',
+ '56.9,-20.3 57.6,-19.6 58.3,-20.3 57.6,-21.0',
+ '6.0,.3 6.7,1.0 7.4,.3 6.7,-0.4',
+ '54.8,-4.6 55.5,-3.9 56.2,-4.6 55.5,-5.3',
+ '-62.5,17.1 -61.8,17.8 -61.1,17.1 -61.8,16.4',
+ '-78.5,24.5 -77.8,25.2 -77.1,24.5 -77.8,23.8',
+ '-60.2,13.2 -59.5,13.9 -58.8,13.2 -59.5,12.5',
+ '-62.1,15.4 -61.4,16.1 -60.7,15.4 -61.4,14.7',
+ '-62.4,12.1 -61.7,12.8 -61.0,12.1 -61.7,11.4',
+ '-63.4,17.3 -62.7,18.0 -62.0,17.3 -62.7,16.6',
+ '-61.9,13.2 -61.2,13.9 -60.5,13.2 -61.2,12.5',
+ '-61.7,14 -61,14.7 -60.3,14 -61,13.3',
+ '-62.0,10.5 -61.3,11.2 -60.6,10.5 -61.3,9.8',
+ '49.8,26 50.55,26.7 51.2,26 50.55,25.3',
+ '72.8,4.2 73.5,4.9 74.2,4.2 73.5,3.5',
+ '103.1,1.35 103.8,2.0 104.5,1.35 103.8,0.7',
+ '125.2,-8.8 125.9,-8.1 126.6,-8.8 125.9,-9.5',
+ '32.5,35.1 33.2,35.8 33.9,35.1 33.2,34.4',
+ '13.7,35.9 14.4,36.6 15.1,35.9 14.4,35.2',
+ '177.3,-17.8 178,-17.1 178.7,-17.8 178,-18.5',
+ '170.3,7.1 171,7.8 171.7,7.1 171,6.4',
+ '159.3,-9.6 160,-8.9 160.7,-9.6 160,-10.3',
+ '172.3,1.4 173,2.1 173.7,1.4 173,0.7',
+ '157.5,6.9 158.2,7.6 158.9,6.9 158.2,6.2',
+ '166.2,-.5 166.9,0.2 167.6,-.5 166.9,-1.2',
+ '133.8,7.5 134.5,8.2 135.2,7.5 134.5,6.8',
+ '-173.0,-13.7 -172.3,-13.0 -171.6,-13.7 -172.3,-14.4',
+ '-175.9,-21.2 -175.2,-20.5 -174.5,-21.2 -175.2,-21.9',
+ '178.5,-8.5 179.2,-7.8 179.9,-8.5 179.2,-9.2',
+ '166.8,-16 167.5,-15.3 168.2,-16 167.5,-16.7',
+ // La Española
+ '-74.5,18.4 -73,20 -69.9,19.7 -68.3,18.6 -71.4,17.6',
  // Australia, Nueva Zelanda, Nueva Guinea
  '114,-22 130,-12 137,-12 141,-17 142,-11 153,-25 150,-37 140,-38 131,-32 115,-34', '173,-35 178,-38 175,-41', '172,-41 174,-42 167,-46', '131,-1 141,-3 150,-10 141,-9 138,-6',
  // Japón, Filipinas, Indonesia, Madagascar, Sri Lanka
@@ -1672,6 +1706,216 @@ function colorDe(x, z, h, pendiente) {
 // ===== Vuelo y mapa del mundo completo =====
 let VISION = AJ.vision; // bloques que se alcanzan a ver
 let ojoY = 0, vuelo = 0, volando = false, subir = 0, bajar = 0, mapa = null;
+
+// ===== Países: cada punto de tierra pertenece al país más cercano (fronteras aproximadas) =====
+const PAISES = `Estados Unidos:-120,45 -119,36 -112,34 -100,45 -99,32 -90,42 -86,33 -77,40 -82,28 -150,64 -155,61
+Canadá:-125,55 -115,57 -105,55 -95,53 -85,51 -75,52 -66,49 -135,63 -110,66 -90,68 -70,65 -80,45.5 -100,51 -120,50
+México:-115,31 -106,28 -100,23 -99,19 -92,17 -89,20
+Guatemala:-90.5,15.3
+Belice:-88.6,17.2
+Honduras:-86.7,14.8
+El Salvador:-88.9,13.7
+Nicaragua:-85,12.9
+Costa Rica:-84,10
+Panamá:-80.5,8.6
+Cuba:-79,21.8
+República Dominicana:-70.3,18.9
+Haití:-72.8,19
+Jamaica:-77.3,18.1
+Puerto Rico:-66.5,18.2
+Groenlandia:-42,72 -45,63
+Colombia:-74,4 -72,1
+Venezuela:-66,7
+Guyana:-59,5
+Surinam:-56,4
+Guayana Francesa:-53,4
+Ecuador:-78.5,-1.5
+Perú:-76,-9 -72,-14
+Brasil:-65,-5 -55,-3 -55,-13 -45,-8 -43,-19 -52,-28 -62,-10
+Bolivia:-65,-17
+Paraguay:-58,-23.5
+Chile:-70.5,-22 -71,-35 -73,-45 -71,-53
+Argentina:-65,-27 -64,-36 -68,-43 -69,-49
+Uruguay:-56,-33
+Islandia:-19,65
+Noruega:9,61 16,68 25,70
+Suecia:15,59 18,64
+Finlandia:26,63
+Dinamarca:9,56
+Reino Unido:-1.5,52.5 -4,56.5 -6.5,54.7
+Irlanda:-8,53
+Portugal:-8.2,39.7
+España:-3.7,40.4 -1,39 -5,37.5 -7.5,43
+Francia:2.3,47 4,44.5 0,45
+Bélgica:4.6,50.6
+Países Bajos:5.5,52.2
+Alemania:10,51 12,49 10,53.5
+Suiza:8,46.8
+Austria:14,47.5
+Italia:12,43 9,45.5 16,40 14,37.5
+Polonia:19,52
+Chequia:15.3,49.8
+Eslovaquia:19.5,48.7
+Hungría:19,47
+Rumanía:25,46
+Bulgaria:25,42.7
+Grecia:22,39.5
+Serbia:21,44
+Croacia:16,45.5
+Bosnia y Herzegovina:17.8,44
+Albania:20,41
+Lituania:24,55.3
+Letonia:25,57
+Estonia:26,58.8
+Bielorrusia:28,53.5
+Ucrania:31,49 36,48.5
+Moldavia:28.5,47.2
+Rusia:38,56 45,48 50,62 60,57 75,62 90,65 105,62 120,65 135,65 150,66 170,66 95,55 110,54 133,47 85,72 130,72 60,68
+Turquía:33,39 41,39
+Georgia:43.5,42
+Armenia:45,40.3
+Azerbaiyán:48,40.3
+Siria:38,35
+Líbano:35.8,33.9
+Israel:34.9,31.5
+Jordania:37,31
+Irak:43.5,33
+Irán:53,33 58,30 48,34 58,36
+Arabia Saudita:45,24 40,27 50,21
+Yemen:47,15.5
+Omán:56,21
+Emiratos Árabes Unidos:54,24
+Catar:51.2,25.3
+Kuwait:47.7,29.3
+Kazajistán:55,48 68,48 78,48
+Uzbekistán:64,41
+Turkmenistán:59,39
+Kirguistán:74.5,41.5
+Tayikistán:71,38.7
+Afganistán:66,34
+Pakistán:69,29 73,33
+India:78,22 78,13 84,23 73,23 94,26 76,30
+Nepal:84,28.3
+Bután:90.5,27.5
+Bangladés:90,24
+Sri Lanka:80.7,7.8
+Mongolia:96,47 104,47 113,47
+China:80,40 88,32 100,36 104,30 113,23 117,32 115,40 126,46 120,50 110,27 85,45
+Corea del Norte:127,40
+Corea del Sur:128,36
+Japón:138,36 141,39 143,43 131,32
+Taiwán:121,23.7
+Birmania:96,21
+Tailandia:101,15.5
+Laos:103,19
+Camboya:105,12.5
+Vietnam:106,21 108,13.5
+Malasia:102,4 114,3
+Filipinas:121,16 125,8
+Indonesia:102,-1 110,-7 114,0 121,-2 135,-4
+Papúa Nueva Guinea:145,-6
+Australia:122,-25 133,-20 135,-30 146,-25 147,-34
+Nueva Zelanda:175,-39 171,-44
+Marruecos:-7,32
+Sahara Occidental:-13,24
+Argelia:2,28 3,35
+Túnez:9.5,34
+Libia:17,27
+Egipto:30,27
+Mauritania:-11,20
+Malí:-2,18
+Níger:9,17
+Chad:19,15
+Sudán:30,15
+Eritrea:39,15.5
+Etiopía:39,9
+Yibuti:42.7,11.8
+Somalia:46,6
+Senegal:-14.5,14.5
+Gambia:-15.5,13.4
+Guinea-Bisáu:-15,12
+Guinea:-11,10.5
+Sierra Leona:-11.8,8.5
+Liberia:-9.5,6.5
+Costa de Marfil:-5.5,7.5
+Burkina Faso:-1.5,12.3
+Ghana:-1,7.8
+Togo:1,8.5
+Benín:2.3,9.5
+Nigeria:8,9.5
+Camerún:12.5,5.5
+República Centroafricana:21,6.5
+Sudán del Sur:30,7.5
+Guinea Ecuatorial:10.5,1.6
+Gabón:11.7,-.7
+Congo:15.5,-.8
+República Democrática del Congo:23,-3 27,-8 18,0
+Uganda:32.3,1.3
+Kenia:38,.5
+Ruanda:30,-2
+Burundi:30,-3.4
+Tanzania:35,-6.5
+Angola:17,-12
+Zambia:28,-13.5
+Malaui:34,-13
+Mozambique:39,-15 34,-22
+Zimbabue:30,-19
+Namibia:17,-22
+Botsuana:24,-22
+Sudáfrica:25,-30 20,-32 30,-28
+Lesoto:28.3,-29.6
+Esuatini:31.5,-26.5
+Madagascar:46.7,-19
+Antártida:-120,-82 0,-80 90,-78 -60,-70 150,-75
+Cabo Verde:-23.6,15.1
+Comoras:43.6,-11.9
+Mauricio:57.6,-20.3
+Santo Tomé y Príncipe:6.7,.3
+Seychelles:55.5,-4.6
+Antigua y Barbuda:-61.8,17.1
+Bahamas:-77.8,24.5
+Barbados:-59.5,13.2
+Dominica:-61.4,15.4
+Granada:-61.7,12.1
+San Cristóbal y Nieves:-62.7,17.3
+San Vicente y las Granadinas:-61.2,13.2
+Santa Lucía:-61,14
+Trinidad y Tobago:-61.3,10.5
+Baréin:50.55,26
+Maldivas:73.5,4.2
+Singapur:103.8,1.35
+Timor Oriental:125.9,-8.8
+Chipre:33.2,35.1
+Malta:14.4,35.9
+Fiyi:178,-17.8
+Islas Marshall:171,7.1
+Islas Salomón:160,-9.6
+Kiribati:173,1.4
+Micronesia:158.2,6.9
+Nauru:166.9,-.5
+Palaos:134.5,7.5
+Samoa:-172.3,-13.7
+Tonga:-175.2,-21.2
+Tuvalu:179.2,-8.5
+Vanuatu:167.5,-16
+Andorra:1.55,42.55,.35
+Liechtenstein:9.55,47.15,.3
+Mónaco:7.42,43.73,.3
+San Marino:12.45,43.94,.3
+Vaticano:12.45,41.9,.25
+Luxemburgo:6.1,49.7,.7
+Eslovenia:14.8,46.1,1
+Montenegro:19.3,42.8,.8
+Macedonia del Norte:21.7,41.6,.9
+Brunéi:114.7,4.6,.7
+Palestina:35.25,31.9,.4`.split('\n').map(l => l.split(':'));
+const SEMILLAS = PAISES.flatMap(([n, t]) => t.split(' ').map(p => { const [x, y, r] = p.split(',').map(Number); return [n, x, y, Math.cos(y*Math.PI/180), r ? r*r : 1e9]; }));
+const PESOS = {"Afganistán":0.46,"Albania":-0.51,"Alemania":0.14,"Angola":0.32,"Antártida":-0.37,"Arabia Saudita":1.07,"Argelia":1.33,"Argentina":0.92,"Armenia":-1.25,"Australia":0.07,"Azerbaiyán":-1.74,"Bangladés":-1.01,"Belice":-0.53,"Benín":-1.00,"Bielorrusia":-0.39,"Birmania":0.16,"Bolivia":0.83,"Bosnia y Herzegovina":-0.28,"Botsuana":-0.14,"Brasil":0.82,"Bulgaria":-0.70,"Burkina Faso":-0.72,"Burundi":-1.57,"Bután":-1.42,"Bélgica":-0.71,"Camboya":-0.75,"Camerún":-0.30,"Canadá":-0.11,"Chad":0.19,"Chequia":-0.18,"Chile":-0.32,"China":0.93,"Colombia":-0.31,"Congo":0.22,"Corea del Norte":-1.35,"Corea del Sur":-0.47,"Costa Rica":0.20,"Costa de Marfil":-0.39,"Croacia":-0.16,"Cuba":-0.36,"Dinamarca":0.37,"Ecuador":-0.98,"Egipto":-0.10,"El Salvador":-0.17,"Emiratos Árabes Unidos":-0.87,"Eritrea":-2.05,"Eslovaquia":-0.60,"Estados Unidos":0.23,"Estonia":-1.14,"Etiopía":0.94,"Filipinas":-0.22,"Finlandia":-0.59,"Gabón":0.22,"Georgia":-1.27,"Ghana":-0.33,"Groenlandia":-0.89,"Guatemala":0.19,"Guayana Francesa":-1.51,"Guinea":-0.54,"Guinea Ecuatorial":-1.00,"Guinea-Bisáu":-0.50,"Guyana":-1.16,"Haití":-0.28,"Honduras":0.21,"Hungría":-0.10,"India":0.13,"Indonesia":1.44,"Irak":0.51,"Irlanda":0.11,"Irán":0.08,"Islandia":-0.79,"Israel":-1.31,"Italia":-0.13,"Japón":0.43,"Jordania":-0.69,"Kazajistán":0.50,"Kenia":-0.20,"Kirguistán":-0.72,"Laos":-0.54,"Lesoto":-0.30,"Letonia":-0.49,"Liberia":-0.16,"Libia":0.66,"Lituania":-0.47,"Malasia":-0.33,"Malaui":-1.40,"Malí":0.71,"Marruecos":-0.30,"Mauritania":0.74,"Moldavia":-1.20,"Mongolia":-0.41,"Mozambique":0.27,"México":-0.26,"Nepal":-1.23,"Nicaragua":0.11,"Nigeria":0.60,"Noruega":-0.90,"Nueva Zelanda":0.48,"Níger":0.37,"Omán":0.23,"Pakistán":-0.19,"Panamá":-0.65,"Papúa Nueva Guinea":-0.11,"Paraguay":-1.12,"Países Bajos":-0.19,"Perú":0.28,"Polonia":0.20,"Portugal":0.07,"Reino Unido":-0.31,"República Centroafricana":-0.57,"República Democrática del Congo":0.90,"República Dominicana":-0.13,"Ruanda":-1.77,"Rumanía":-0.07,"Rusia":1.08,"Sahara Occidental":-0.58,"Senegal":-0.44,"Serbia":-0.20,"Sierra Leona":0.09,"Siria":-0.09,"Somalia":0.57,"Sri Lanka":0.20,"Sudáfrica":0.78,"Sudán":1.13,"Sudán del Sur":-0.44,"Suecia":0.07,"Suiza":-0.65,"Surinam":-0.76,"Tailandia":-0.33,"Taiwán":1.16,"Tanzania":0.64,"Tayikistán":-1.06,"Togo":-1.00,"Turkmenistán":0.17,"Turquía":-0.22,"Túnez":-1.24,"Ucrania":-0.28,"Uganda":-1.15,"Uruguay":-0.95,"Uzbekistán":-0.10,"Venezuela":0.11,"Vietnam":-0.69,"Yemen":0.43,"Yibuti":-1.77,"Zambia":0.41,"Zimbabue":-0.21}; // ajuste para que cada país ocupe según su área real
+function paisEn(x, z) {
+  const lon = x/MITAD*180, lat = -z/MZ*90; let mejor = '', d = 1e9;
+  for (const [n, a, b, c, m] of SEMILLAS) { const dy = lat - b; if (Math.abs(dy) - 18 >= d) continue; let dx = Math.abs(lon - a); if (dx > 180) dx = 360 - dx; dx *= c; const r = dx*dx + dy*dy; if (r > m) continue; const q = Math.sqrt(r) - (PESOS[n] || 0); if (q < d) { d = q; mejor = n; } }
+  return mejor;
+}
 function crearMapa() {
   mapa = new THREE.Group();
   const geo = new THREE.PlaneGeometry(MITAD*2, MZ*2, 720, 360); geo.rotateX(-Math.PI/2);
@@ -1682,6 +1926,9 @@ function crearMapa() {
     const c = h < 0 ? new THREE.Color(0x1590ae).lerp(new THREE.Color(0x043a6b), limitar(-h/4, 0, 1)) : colorDe(x, z, h, 0);
     col.push(c.r, c.g, c.b);
   }
+  const de = new Array(p.count); // fronteras sobre el planeta
+  for (let i = 0; i < p.count; i++) de[i] = relieve(p.getX(i), p.getZ(i)) < 0 ? '' : paisEn(p.getX(i), p.getZ(i));
+  for (let i = 0; i < p.count; i++) if (de[i] && [i + 1, i + 721].some(j => de[j] && de[j] !== de[i])) col.splice(i*3, 3, .12, .07, .04);
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   mapa.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({vertexColors:true, fog:false})));
   const marca = new THREE.Mesh(new THREE.ConeGeometry(60, 220, 8), new THREE.MeshBasicMaterial({color:0xff3020, fog:false}));
@@ -2839,7 +3086,7 @@ function dibujar() {
   barra.style.display = mochila.hidden ? '' : 'none';
   if (!mochila.hidden) {
     const creativo = !!window.EXPLORADOR;
-    if (creativo && !catalogo) catalogo = crearCatalogo();
+    if (creativo && !catalogo) { catalogo = crearCatalogo(); catalogo.rellenar(); }
     mochila.classList.toggle('creativo', creativo);
     juego.classList.toggle('creativo', creativo);
     const r = receta();
@@ -3102,13 +3349,9 @@ for (const t of ['pointerup', 'pointercancel']) mochila.addEventListener(t, e =>
   gesto = null;
 });
 for (const c of sueltas) if (valida(c)) for (let k = 0; k < c.n; k++) guardarCosa(c.id, c.usos);
-// plata inicial: la moneda del juego, se entrega una sola vez
-try {
-  if (!localStorage.getItem('plataInicial') && cabe('plata', 64)) {
-    for (let k = 0; k < 64; k++) guardarCosa('plata');
-    localStorage.setItem('plataInicial', '1');
-  }
-} catch (e) {}
+try { if (localStorage.getItem('plataInicial') === '1') { let q = 64;
+  for (let i = 0; i < casillas.length && q; i++) { const c = casillas[i]; if (c?.id === 'plata') { const n = Math.min(q, c.n); q -= n; if (!(c.n -= n)) casillas[i] = null; } }
+  localStorage.setItem('plataInicial', 'retirada'); } } catch (e) {}
 darLibro(); ajustarInventario(); dibujar();
 
 // al golpear el suelo cercano se recoge su material
@@ -4975,6 +5218,7 @@ addEventListener('pointerup', ev => {
   const x = vertical ? d.y : d.x, y = vertical ? innerWidth - d.x : d.y;
   const rayo = new THREE.Vector3(x/Math.max(innerWidth, innerHeight)*2 - 1, 1 - y/Math.min(innerWidth, innerHeight)*2, .5).unproject(camera).sub(camera.position).normalize();
   golpe = .01; objetivo = null;
+  window.CABALLO_APUNTADO?.(rayo);
   let mejor = null, cerca_ = 1e9;
   for (const a of vivos) {
     const c = a.g.position.clone(); c.y += ['f', 'a', 'k', 'm'].includes(a.e.plan) ? 0 : a.muerto ? a.e.tam*.2 : a.e.tam*.45;
@@ -5046,7 +5290,10 @@ let antes = performance.now(), reloj_ = 0;
   if (t > borrar && rotulo.textContent) rotulo.textContent = '';
   requestAnimationFrame(vivir);
 })(antes);
-window.ANIMALES = {ESPECIES, crear, aparecer, vivos};
+window.ANIMALES = {ESPECIES, crear, aparecer, vivos, caballo(p) {
+  const base = ESPECIES.find(e => e.n === 'Caballo'), g = crear(base), e = {...base, vida:Math.round(base.vida*1.8)};
+  g.position.copy(p); scene.add(g);
+  const a = {e, g, vida:e.vida, rumbo:Math.random()*7, t:0, vy:0, cambio:0, enojo:0, espera:0, muerto:0, base:0, veloz:1}; vivos.push(a); return a; }};
 })();
 </script>
 <style>
@@ -5624,7 +5871,9 @@ window.HUD = (() => {
     else altitud(numero(cota), 'Altura');
     const cueva_ = window.CUEVAS?.zona();
     const b = cueva_ || (vuelo > 105000 ? 'órbita' : relieve(foco.x, foco.z) < 0 ? 'mar' : bioma(foco.x, foco.z));
-    zona(b[0].toUpperCase() + b.slice(1));
+    const lugar = b[0].toUpperCase() + b.slice(1), pais = relieve(foco.x, foco.z) < 0 || vuelo > 105000 ? '' : paisEn(foco.x, foco.z);
+    zona(lugar, pais || 'Zona');
+    if (pais && pais !== window.PAIS) { if (window.PAIS) window.decir?.('Entraste a ' + pais); window.PAIS = pais; }
   };
 })();
 </script>
@@ -6588,6 +6837,13 @@ punto();
   let guardado = null; try { guardado = JSON.parse(localStorage.getItem('caballo')); } catch (e) {}
   const caballos = [0, 1, 2].map(n => guardado && !n ? crear(guardado[0], guardado[1], n, true) : crear(foco.x + azar(5, 14)*(n - 1 || 1), foco.z - azar(6, 14), n));
   let montado = null, aguante = 100, antes = performance.now();
+  const aAnimal = c => { // al golpearlo pasa a ser un animal como los demás
+    const a = window.ANIMALES.caballo(c.g.position); scene.remove(c.g); caballos.splice(caballos.indexOf(c), 1);
+    if (c.silla.visible) { guardarCosa('silla de montar'); try { localStorage.removeItem('caballo'); } catch (e) {} }
+    return a; };
+  window.CABALLO_APUNTADO = rayo => { for (const c of [...caballos]) { if (c === montado || c.muerto) continue;
+    const v = c.g.position.clone(); v.y += .77; v.sub(camera.position); const l = v.dot(rayo);
+    if (l > 0 && l < 5 && v.addScaledVector(rayo, -l).length() < .94) return aAnimal(c); } };
   const boton = document.createElement('button');
   boton.style.cssText = 'position:absolute;right:16px;bottom:170px;z-index:6;padding:12px 18px;border:2px solid #d8b37a;border-radius:8px;background:#4a2812d9;color:#fff;font:600 15px system-ui;display:none';
   juego.append(boton);
@@ -6689,7 +6945,8 @@ punto();
     return golpeado || muro || {p:ojo.clone().addScaledVector(d, max), l:max};
   };
   const herir = (o, dano) => {
-    if (caballos.includes(o)) {
+    if (caballos.includes(o)) return herir(aAnimal(o), dano);
+    if (false) {
       if ((o.vida = (o.vida ?? 120) - dano) > 0) return avisar('Le diste al caballo');
       o.muerto = true; o.g.rotation.z = 1.5;
       if (o.silla.visible) try { localStorage.removeItem('caballo'); } catch (e) {}
@@ -6845,7 +7102,7 @@ punto();
     }
     if (arma && pulsado && performance.now() >= listo) disparar();
     efectos();
-    matar.style.display = mochila.hidden && /cuchillo|lanza|hacha/.test(id || '') && caballoCerca() ? '' : 'none';
+    matar.style.display = 'none';
     if (arma) mira.style.color = trazar(camera.position, camera.getWorldDirection(vec()), 15).o ? '#f22' : '#fff';
     for (let k = balas.length - 1; k >= 0; k--) { const q = balas[k], f = Math.min(1, (performance.now() - q.t)/(q.fin.l*25 + 1)); q.m.position.lerpVectors(q.ini, q.fin.p, f); if (f === 1) { scene.remove(q.m); balas.splice(k, 1); impacto(q); } }
   };
@@ -8006,6 +8263,29 @@ new MutationObserver(()=>{
   const cerrar=cab.querySelector('[data-a="volver"]');if(cerrar)cab.append(cerrar);
   p.prepend(cab);
 }).observe(document.getElementById('juego'),{childList:true});
+</script>
+<script>
+// fronteras en el suelo: según la pareja de países, un muro con puertas o un río
+(()=>{
+const S=4, N=22, MAX=900, bloque=new Map(), O=new THREE.Object3D();
+const muro=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:0x8d8578}),MAX);
+const rio=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial({color:0x2f8fd0,transparent:true,opacity:.85}),MAX);
+muro.frustumCulled=rio.frustumCulled=false;muro.count=rio.count=0;scene.add(muro,rio);
+const antes=pared;
+pared=function(x,z,y){const base=antes.apply(this,arguments),t=bloque.get(Math.floor(x)+','+Math.floor(z));return t===undefined?base:Math.max(base,t-y);};
+let ci=1e9,cj=1e9;
+function armar(){bloque.clear();let nm=0,nr=0;const G=[];
+  for(let i=0;i<=N*2+1;i++){G[i]=[];for(let j=0;j<=N*2+1;j++){const x=(ci+i-N)*S+2,z=(cj+j-N)*S+2;G[i][j]=relieve(x,z)<.1?'':paisEn(x,z);}}
+  for(let i=0;i<=N*2;i++)for(let j=0;j<=N*2;j++)for(const [di,dj] of[[1,0],[0,1]]){
+    const a=G[i][j],b=G[i+di][j+dj];if(!a||!b||a===b)continue;
+    const gi=ci+i-N,gj=cj+j-N,esRio=[...(a<b?a+b:b+a)].reduce((t,c)=>t+c.charCodeAt(0),0)%2;
+    for(let k=0;k<S;k++){const x=di?(gi+1)*S:gi*S+k,z=di?gj*S+k:(gj+1)*S,h=relieve(x+.5,z+.5);
+      if(esRio){if(nr<MAX){O.position.set(x+.5,h+.08,z+.5);O.scale.set(di?3:1.1,.12,di?1.1:3);O.updateMatrix();rio.setMatrixAt(nr++,O.matrix);}}
+      else if(Math.abs((di?gj:gi)%6)!==0&&nm<MAX){O.position.set(x+.5,h+1,z+.5);O.scale.set(1,k%2?3.6:4,1);O.updateMatrix();muro.setMatrixAt(nm++,O.matrix);bloque.set(x+','+z,h+3);}}}
+  muro.count=nm;rio.count=nr;muro.instanceMatrix.needsUpdate=rio.instanceMatrix.needsUpdate=true;}
+setInterval(()=>{const ver=vuelo<60&&!window.SOLAR?.activo&&!juego.classList.contains('enmenu');muro.visible=rio.visible=ver;if(!ver)return;
+  const i=Math.floor(foco.x/S),j=Math.floor(foco.z/S);if(Math.abs(i-ci)+Math.abs(j-cj)>6){ci=i;cj=j;armar();}},400);
+})();
 </script>
 </body>
 </html>
